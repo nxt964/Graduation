@@ -257,6 +257,34 @@ body {
   color: var(--muted);
 }
 
+/* Invite Banner ("THƯ MỜI") */
+.invite-banner {
+  text-align: center;
+  margin-top: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.banner-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 44px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--navy);
+  line-height: 1.05;
+}
+
+.banner-script {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-script);
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 700;
+  color: var(--crimson);
+  line-height: 1.1;
+}
+
 /* Hero Grid */
 .hero-grid {
   display: grid;
