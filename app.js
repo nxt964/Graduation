@@ -48,16 +48,16 @@
   if (bgm) bgm.volume = 0.45;
 
   let isMusicPlaying = false;
+  let userMuted = false;
 
   function updateMusicUI() {
     musicBtn.classList.toggle("is-muted", !isMusicPlaying);
     musicIco.setAttribute("href", isMusicPlaying ? "#i-music" : "#i-music-off");
-    musicLabel.textContent = isMusicPlaying ? "Nhạc: Bật" : "Nhạc: Tắt";
+    musicLabel.textContent = isMusicPlaying ? "Nhạc: Bật" : "Bật nhạc";
   }
 
   function startMusic() {
-    if (!bgm) return;
-    musicBtn.hidden = false;
+    if (!bgm || userMuted) return;
     const p = bgm.play();
     if (p && typeof p.then === "function") {
       p.then(() => {
@@ -79,9 +79,25 @@
     updateMusicUI();
   }
 
-  musicBtn.addEventListener("click", () => {
-    if (isMusicPlaying) stopMusic();
-    else startMusic();
+  // Thử phát nhạc ngay khi vào trang (nếu trình duyệt chặn autoplay, phát ngay ở lần chạm đầu tiên)
+  updateMusicUI();
+  startMusic();
+
+  function unlockAudio() {
+    if (!isMusicPlaying && !userMuted) startMusic();
+  }
+  document.addEventListener("pointerdown", unlockAudio, { once: true });
+  document.addEventListener("keydown", unlockAudio, { once: true });
+
+  musicBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (isMusicPlaying) {
+      userMuted = true;
+      stopMusic();
+    } else {
+      userMuted = false;
+      startMusic();
+    }
   });
 
   function openInvitation() {

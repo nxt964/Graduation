@@ -48,7 +48,7 @@
   <audio id="bgm" src="assets/bgm.wav" loop preload="auto"></audio>
 
   <!-- Nút bật/tắt nhạc nền -->
-  <button class="music-fab" id="musicBtn" type="button" aria-label="Bật hoặc tắt nhạc nền" hidden>
+  <button class="music-fab" id="musicBtn" type="button" aria-label="Bật hoặc tắt nhạc nền">
     <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
     <svg class="ico" id="musicIco"><use href="#i-music"/></svg>
     <span class="music-label" id="musicLabel">Nhạc: Bật</span>
@@ -56,23 +56,45 @@
 
   <!-- Màn hình mở đầu: Phong bì thiệp mời -->
   <section class="intro" id="intro" aria-label="Mở thiệp mời">
+    <div class="intro-bg-deco" aria-hidden="true">
+      <span class="floater f1">🎓</span>
+      <span class="floater f2">✦</span>
+      <span class="floater f3">✨</span>
+      <span class="floater f4">🎓</span>
+      <span class="floater f5">✦</span>
+      <span class="floater f6">✨</span>
+      <div class="glow-orb orb-1"></div>
+      <div class="glow-orb orb-2"></div>
+    </div>
+
     <div class="envelope-wrap" id="envelopeBtn" role="button" tabindex="0" aria-label="Chạm để mở thiệp mời">
       <div class="envelope-card">
         <div class="env-border">
+          <span class="env-corner tl" aria-hidden="true">✦</span>
+          <span class="env-corner tr" aria-hidden="true">✦</span>
+          <span class="env-corner bl" aria-hidden="true">✦</span>
+          <span class="env-corner br" aria-hidden="true">✦</span>
+
+          <div class="env-cap-badge" aria-hidden="true">
+            <svg class="ico"><use href="#i-cap"/></svg>
+          </div>
           <span class="env-eyebrow">Thiệp mời tốt nghiệp</span>
           <h2 class="env-title">Lễ Tốt Nghiệp</h2>
           <p class="env-host">Nguyễn Xuân Thành</p>
-          <p class="env-class">Khóa 2022 – 2026</p>
+          <p class="env-class">Cử nhân Kỹ thuật phần mềm · 2022 – 2026</p>
 
-          <div class="wax-seal" aria-hidden="true">
-            <span>T</span>
+          <div class="wax-seal-wrap" aria-hidden="true">
+            <span class="seal-halo"></span>
+            <div class="wax-seal">
+              <span>T</span>
+            </div>
           </div>
 
           <p class="env-to-label">Trân trọng kính mời</p>
           <p class="env-to-name" id="introGuest">Bạn thân mến</p>
         </div>
       </div>
-      <p class="intro-hint">Chạm vào dấu sáp để mở thiệp ✦</p>
+      <p class="intro-hint">✨ Chạm vào dấu sáp để mở thiệp ✨</p>
     </div>
   </section>
 
