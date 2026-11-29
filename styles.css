@@ -676,6 +676,95 @@ body {
   color: var(--muted);
 }
 
+/* Quote Card */
+.quote-card {
+  text-align: center;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FBF7EE 100%);
+  border-color: rgba(200, 155, 60, 0.28);
+  padding: 26px 32px;
+}
+
+.quote-en {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(20px, 3vw, 25px);
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.quote-vi {
+  margin: 0 auto;
+  max-width: 680px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+/* Music Floating Button */
+.music-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(27, 54, 93, 0.16);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 26px rgba(27, 54, 93, 0.16);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.music-fab:hover {
+  transform: translateY(-2px);
+}
+
+.music-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 14px;
+}
+
+.music-bars i {
+  display: block;
+  width: 2.5px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--gold);
+  animation: musicBar 0.9s ease-in-out infinite alternate;
+}
+
+.music-bars i:nth-child(2) {
+  height: 12px;
+  animation-delay: 0.25s;
+}
+
+.music-bars i:nth-child(3) {
+  height: 8px;
+  animation-delay: 0.5s;
+}
+
+.music-fab.is-muted .music-bars i {
+  animation: none;
+  height: 4px;
+  background: var(--muted);
+}
+
+@keyframes musicBar {
+  from { height: 4px; }
+  to { height: 14px; }
+}
+
 /* Modals */
 .modal {
   width: min(560px, 92vw);
