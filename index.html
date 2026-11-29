@@ -56,45 +56,23 @@
 
   <!-- Màn hình mở đầu: Phong bì thiệp mời -->
   <section class="intro" id="intro" aria-label="Mở thiệp mời">
-    <div class="intro-bg-deco" aria-hidden="true">
-      <span class="floater f1">🎓</span>
-      <span class="floater f2">✦</span>
-      <span class="floater f3">✨</span>
-      <span class="floater f4">🎓</span>
-      <span class="floater f5">✦</span>
-      <span class="floater f6">✨</span>
-      <div class="glow-orb orb-1"></div>
-      <div class="glow-orb orb-2"></div>
-    </div>
-
     <div class="envelope-wrap" id="envelopeBtn" role="button" tabindex="0" aria-label="Chạm để mở thiệp mời">
       <div class="envelope-card">
         <div class="env-border">
-          <span class="env-corner tl" aria-hidden="true">✦</span>
-          <span class="env-corner tr" aria-hidden="true">✦</span>
-          <span class="env-corner bl" aria-hidden="true">✦</span>
-          <span class="env-corner br" aria-hidden="true">✦</span>
-
-          <div class="env-cap-badge" aria-hidden="true">
-            <svg class="ico"><use href="#i-cap"/></svg>
-          </div>
           <span class="env-eyebrow">Thiệp mời tốt nghiệp</span>
           <h2 class="env-title">Lễ Tốt Nghiệp</h2>
           <p class="env-host">Nguyễn Xuân Thành</p>
-          <p class="env-class">Cử nhân Kỹ thuật phần mềm · 2022 – 2026</p>
+          <p class="env-class">Khóa 2022 – 2026</p>
 
-          <div class="wax-seal-wrap" aria-hidden="true">
-            <span class="seal-halo"></span>
-            <div class="wax-seal">
-              <span>T</span>
-            </div>
+          <div class="wax-seal" aria-hidden="true">
+            <span>T</span>
           </div>
 
           <p class="env-to-label">Trân trọng kính mời</p>
           <p class="env-to-name" id="introGuest">Bạn thân mến</p>
         </div>
       </div>
-      <p class="intro-hint">✨ Chạm vào dấu sáp để mở thiệp ✨</p>
+      <p class="intro-hint">Chạm vào dấu sáp để mở thiệp ✦</p>
     </div>
   </section>
 
@@ -256,43 +234,6 @@
               <svg class="ico"><use href="#i-copy"/></svg>
               <span id="copyPhoneText">Sao chép SĐT</span>
             </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Phần 4: Xác nhận tham dự & Lời chúc -->
-      <section class="card rsvp-card" id="rsvpSection" aria-label="Xác nhận tham dự và gửi lời chúc">
-        <div class="rsvp-head">
-          <p class="section-eyebrow">Xác nhận &amp; Lời chúc</p>
-          <h2 class="card-title">Bạn đến chung vui cùng Thành nhé!</h2>
-          <p class="rsvp-sub">Gửi xác nhận tham dự và đôi lời chúc mừng để Thành lưu giữ làm kỷ niệm.</p>
-        </div>
-
-        <form class="rsvp-form" id="rsvpForm">
-          <div class="form-group">
-            <label for="rsvpName">Tên của bạn</label>
-            <input id="rsvpName" type="text" maxlength="50" autocomplete="name" placeholder="Nhập tên của bạn..." required />
-          </div>
-          <div class="form-group">
-            <label for="rsvpWish">Lời chúc hoặc nhắn nhủ cho Thành</label>
-            <textarea id="rsvpWish" rows="3" maxlength="300" placeholder="Chúc Thành tốt nghiệp thật rực rỡ, vững bước trên chặng đường mới..."></textarea>
-          </div>
-          <div class="rsvp-buttons">
-            <button class="btn btn-primary" type="button" id="rsvpYesBtn">Mình sẽ đến 🎉</button>
-            <button class="btn btn-outline rsvp-no-btn" type="button" id="rsvpNoBtn">Tiếc quá, mình bận rồi</button>
-          </div>
-          <p class="rsvp-error" id="rsvpError" hidden></p>
-        </form>
-
-        <div class="rsvp-done" id="rsvpDone" hidden>
-          <div class="rsvp-done-badge" id="rsvpDoneBadge">Đã ghi nhận</div>
-          <h3 class="rsvp-done-title" id="rsvpDoneTitle">Hẹn gặp bạn tại buổi lễ!</h3>
-          <p class="rsvp-done-desc" id="rsvpDoneDesc"></p>
-          <blockquote class="rsvp-saved-wish" id="rsvpSavedWish" hidden></blockquote>
-          <div class="rsvp-done-actions">
-            <a class="btn btn-primary" id="rsvpSmsBtn" href="#">Gửi lời nhắn tới Thành (SMS)</a>
-            <button class="btn btn-outline" id="rsvpCopyBtn" type="button">Sao chép lời chúc</button>
-            <button class="action-link" id="rsvpEditBtn" type="button">Chỉnh sửa lại</button>
           </div>
         </div>
       </section>
