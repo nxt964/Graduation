@@ -44,63 +44,10 @@
   const musicBtn = document.getElementById("musicBtn");
   const musicIco = document.getElementById("musicIco").querySelector("use");
   const musicLabel = document.getElementById("musicLabel");
+  const bgm = document.getElementById("bgm");
+  if (bgm) bgm.volume = 0.45;
 
-  // Nhạc nền nhẹ nhàng bằng Web Audio API (không phụ thuộc file ngoài)
-  let audioCtx = null;
-  let musicTimer = null;
   let isMusicPlaying = false;
-
-  const CHORDS = [
-    [261.63, 329.63, 392.0, 493.88], // Cmaj7
-    [220.0, 261.63, 329.63, 392.0],  // Am7
-    [174.61, 220.0, 261.63, 329.63], // Fmaj7
-    [196.0, 246.94, 293.66, 329.63], // G6
-  ];
-  const MELODY = [
-    523.25, 659.25, 783.99, 659.25,
-    587.33, 659.25, 523.25, 493.88,
-    440.0, 523.25, 659.25, 523.25,
-    587.33, 493.88, 392.0, 493.88,
-  ];
-  let stepIdx = 0;
-
-  function playTone(freq, duration, volume, type) {
-    if (!audioCtx || !isMusicPlaying) return;
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    const filter = audioCtx.createBiquadFilter();
-
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, now);
-
-    filter.type = "lowpass";
-    filter.frequency.setValueAtTime(1400, now);
-
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(volume, now + 0.06);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-    osc.connect(filter);
-    filter.connect(gain);
-    gain.connect(audioCtx.destination);
-
-    osc.start(now);
-    osc.stop(now + duration + 0.05);
-  }
-
-  function tickMusic() {
-    if (!isMusicPlaying) return;
-    const bar = Math.floor(stepIdx / 4) % CHORDS.length;
-    if (stepIdx % 4 === 0) {
-      CHORDS[bar].forEach((f, idx) => {
-        setTimeout(() => playTone(f, 2.2, 0.025, "sine"), idx * 70);
-      });
-    }
-    const note = MELODY[stepIdx % MELODY.length];
-    playTone(note, 0.9, 0.045, "triangle");
-    stepIdx++;
-  }
 
   function updateMusicUI() {
     musicBtn.classList.toggle("is-muted", !isMusicPlaying);
@@ -109,25 +56,26 @@
   }
 
   function startMusic() {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    if (!audioCtx) audioCtx = new AudioCtx();
-    if (audioCtx.state === "suspended") audioCtx.resume();
-    if (isMusicPlaying) return;
-
-    isMusicPlaying = true;
+    if (!bgm) return;
     musicBtn.hidden = false;
-    updateMusicUI();
-    tickMusic();
-    musicTimer = setInterval(tickMusic, 650);
+    const p = bgm.play();
+    if (p && typeof p.then === "function") {
+      p.then(() => {
+        isMusicPlaying = true;
+        updateMusicUI();
+      }).catch(() => {
+        isMusicPlaying = false;
+        updateMusicUI();
+      });
+    } else {
+      isMusicPlaying = true;
+      updateMusicUI();
+    }
   }
 
   function stopMusic() {
+    if (bgm) bgm.pause();
     isMusicPlaying = false;
-    if (musicTimer) {
-      clearInterval(musicTimer);
-      musicTimer = null;
-    }
     updateMusicUI();
   }
 
