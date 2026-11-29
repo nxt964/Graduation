@@ -746,11 +746,12 @@ body {
 .signoff {
   text-align: center;
   margin: 0;
-  font-size: 14px;
+  font-size: 20px;
   font-family: var(--font-script);
-  font-weight: 600;
+  font-weight: 700;
   color: var(--navy);
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
+  opacity: 0.85;
 }
 
 .signoff em {
@@ -878,14 +879,29 @@ body {
   transform: translateY(0);
 }
 
+/* Stagger delay cho các reveal liên tiếp */
+.reveal:nth-of-type(2) { transition-delay: 0.08s; }
+.reveal:nth-of-type(3) { transition-delay: 0.14s; }
+.reveal:nth-of-type(4) { transition-delay: 0.20s; }
+.reveal:nth-of-type(5) { transition-delay: 0.26s; }
+
 /* Quote Card */
 .quote-card {
   position: relative;
   text-align: center;
   background: linear-gradient(145deg, #1B365D 0%, #122643 100%);
   border-color: rgba(200, 155, 60, 0.4);
-  padding: 36px 32px 28px;
+  padding: 44px 36px 36px;
   overflow: visible;
+}
+
+.quote-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold) 0%, #EFC86A 50%, var(--gold) 100%);
+  border-radius: var(--radius) var(--radius) 0 0;
 }
 
 .quote-mark {
@@ -1137,6 +1153,10 @@ body {
 
   .personal-note {
     text-align: left;
+  }
+
+  .degree-badge {
+    justify-content: center;
   }
 
   .info-grid {
