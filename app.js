@@ -9,11 +9,25 @@
     address: "227 Nguyễn Văn Cừ, Phường 4, Quận 5, TP. Hồ Chí Minh",
     phoneRaw: "0372583282",
     phoneDisplay: "0372 583 282",
+    addressShort: "227 Nguyễn Văn Cừ, P.4, Q.5, TP.HCM",
+    dateLine: "Chủ Nhật, 06/12/2026",
+    timeRange: "10:30 – 12:00",
     startISO: "2026-12-06T10:30:00+07:00",
     endISO: "2026-12-06T12:00:00+07:00",
     mapEmbedUrl:
       "https://maps.google.com/maps?q=Tr%C6%B0%E1%BB%9Dng+%C4%90%E1%BA%A1i+h%E1%BB%8Dc+Khoa+h%E1%BB%8Dc+T%E1%BB%B1+nhi%C3%AAn+227+Nguy%E1%BB%85n+V%C4%83n+C%E1%BB%AB+Qu%E1%BA%ADn+5&t=&z=16&ie=UTF8&iwloc=&output=embed",
   };
+
+  // 0. Nguồn dữ liệu duy nhất: điền các phần tử có data-ev từ EVENT
+  document.querySelectorAll("[data-ev]").forEach((el) => {
+    const v = EVENT[el.dataset.ev];
+    if (v) el.textContent = v;
+  });
+  const phoneLink = document.getElementById("phoneLink");
+  if (phoneLink) phoneLink.href = `tel:${EVENT.phoneRaw}`;
+
+  // Định dạng thời gian cho Google Calendar / ICS (UTC, dạng YYYYMMDDTHHMMSSZ)
+  const toCalDate = (iso) => new Date(iso).toISOString().replace(/[-:]|\.\d{3}/g, "");
 
   // 1. Cá nhân hóa tên khách mời qua ?to=... hoặc #to=...
   function getParam(key) {
@@ -83,7 +97,8 @@
   updateMusicUI();
   startMusic();
 
-  function unlockAudio() {
+  function unlockAudio(e) {
+    if (e && e.target && e.target.closest && e.target.closest("#musicBtn")) return;
     if (!isMusicPlaying && !userMuted) startMusic();
   }
   document.addEventListener("pointerdown", unlockAudio, { once: true });
@@ -222,12 +237,15 @@
   const gcalParams = new URLSearchParams({
     action: "TEMPLATE",
     text: `Lễ tốt nghiệp của ${EVENT.graduate}`,
-    dates: "20261206T033000Z/20261206T050000Z", // 10:30 - 12:00 GMT+7
+    dates: `${toCalDate(EVENT.startISO)}/${toCalDate(EVENT.endISO)}`,
     location: `${EVENT.venue}, ${EVENT.address}`,
     details: `${EVENT.degree} · Liên hệ Thành: ${EVENT.phoneDisplay}`,
   });
   document.getElementById("gcalBtn").href =
     `https://calendar.google.com/calendar/render?${gcalParams.toString()}`;
+
+  const icsEsc = (t) => String(t).replace(/([\\;,])/g, "\\$1").replace(/\n/g, "\\n");
+  const icsStamp = () => toCalDate(new Date().toISOString());
 
   document.getElementById("icsBtn").addEventListener("click", () => {
     const ics = [
@@ -236,22 +254,30 @@
       "PRODID:-//NguyenXuanThanh//Graduation//VI",
       "BEGIN:VEVENT",
       "UID:thanh-graduation-20261206@invite",
-      "DTSTAMP:20261129T000000Z",
-      "DTSTART:20261206T033000Z",
-      "DTEND:20261206T050000Z",
-      `SUMMARY:Lễ tốt nghiệp của ${EVENT.graduate}`,
-      `LOCATION:${EVENT.venue}, ${EVENT.address}`,
-      `DESCRIPTION:${EVENT.degree} · Liên hệ: ${EVENT.phoneDisplay}`,
+      `DTSTAMP:${icsStamp()}`,
+      `DTSTART:${toCalDate(EVENT.startISO)}`,
+      `DTEND:${toCalDate(EVENT.endISO)}`,
+      `SUMMARY:${icsEsc(`Lễ tốt nghiệp của ${EVENT.graduate}`)}`,
+      `LOCATION:${icsEsc(`${EVENT.venue}, ${EVENT.address}`)}`,
+      `DESCRIPTION:${icsEsc(`${EVENT.degree} · Liên hệ: ${EVENT.phoneDisplay}`)}`,
+      "BEGIN:VALARM",
+      "TRIGGER:-PT2H",
+      "ACTION:DISPLAY",
+      "DESCRIPTION:Sắp đến giờ lễ tốt nghiệp",
+      "END:VALARM",
       "END:VEVENT",
       "END:VCALENDAR",
+      "",
     ].join("\r\n");
     const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
     a.download = "Le-tot-nghiep-Nguyen-Xuan-Thanh.ics";
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
 
   // 6. Modal Bản đồ & Gửi xe
@@ -274,7 +300,11 @@
 
   [mapModal, parkingModal].forEach((dlg) => {
     dlg.addEventListener("click", (e) => {
-      if (e.target === dlg) dlg.close();
+      if (e.target !== dlg) return;
+      const r = dlg.getBoundingClientRect();
+      const inside =
+        e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (!inside) dlg.close();
     });
   });
 
@@ -297,10 +327,11 @@
   const shareBtn = document.getElementById("shareBtn");
   const shareText = document.getElementById("shareText");
   shareBtn.addEventListener("click", async () => {
+    const cleanUrl = location.origin + location.pathname;
     const shareData = {
       title: `Thiệp mời lễ tốt nghiệp · ${EVENT.graduate}`,
-      text: `Mời ${guestName} đến dự lễ tốt nghiệp của ${EVENT.graduate} lúc 10:30 – 12:00 ngày 06/12/2026!`,
-      url: location.href,
+      text: `Mời bạn đến dự lễ tốt nghiệp của ${EVENT.graduate} — ${EVENT.timeRange}, ${EVENT.dateLine}!`,
+      url: cleanUrl,
     };
     if (navigator.share) {
       try {
@@ -311,7 +342,7 @@
       }
     }
     try {
-      await navigator.clipboard.writeText(location.href);
+      await navigator.clipboard.writeText(cleanUrl);
       shareText.textContent = "Đã chép link!";
       setTimeout(() => {
         shareText.textContent = "Chia sẻ thiệp";
@@ -322,7 +353,12 @@
   });
 
   // 9. Lưu thiệp thành ảnh PNG (vẽ bằng Canvas)
-  document.getElementById("saveCardBtn").addEventListener("click", () => {
+  document.getElementById("saveCardBtn").addEventListener("click", async () => {
+    try {
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    } catch {
+      // ignore
+    }
     const canvas = document.createElement("canvas");
     canvas.width = 900;
     canvas.height = 1280;
@@ -391,12 +427,12 @@
       // Thời gian & Địa điểm
       ctx.fillStyle = "#1F2937";
       ctx.font = "700 30px 'Be Vietnam Pro', sans-serif";
-      ctx.fillText("Chủ Nhật, 06/12/2026 · 10:30 – 12:00", 450, 910);
+      ctx.fillText(`${EVENT.dateLine} · ${EVENT.timeRange}`, 450, 910);
 
       ctx.fillStyle = "#5B6573";
       ctx.font = "500 23px 'Be Vietnam Pro', sans-serif";
       ctx.fillText("Trường ĐH Khoa học Tự nhiên, Cơ sở 1", 450, 965);
-      ctx.fillText("227 Nguyễn Văn Cừ, P.4, Q.5, TP.HCM", 450, 1002);
+      ctx.fillText(EVENT.addressShort, 450, 1002);
 
       ctx.fillStyle = "#1B365D";
       ctx.font = "600 24px 'Be Vietnam Pro', sans-serif";
@@ -406,11 +442,31 @@
       ctx.font = "600 22px 'Be Vietnam Pro', sans-serif";
       ctx.fillText("✦  Hẹn gặp bạn tại buổi lễ  ✦", 450, 1175);
 
-      const link = document.createElement("a");
-      link.download = `Thiep-tot-nghiep-${EVENT.graduate.replace(/\s+/g, "-")}.png`;
-      link.href = canvas.toDataURL("image/png");
-      link.click();
+      const fileName = `Thiep-tot-nghiep-${EVENT.graduate.replace(/\s+/g, "-")}.png`;
+      const download = () => {
+        const link = document.createElement("a");
+        link.download = fileName;
+        link.href = canvas.toDataURL("image/png");
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      };
+      canvas.toBlob(async (blob) => {
+        if (!blob) return download();
+        const file = new File([blob], fileName, { type: "image/png" });
+        const isTouch = window.matchMedia("(pointer: coarse)").matches;
+        if (isTouch && navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: "Thiệp mời lễ tốt nghiệp" });
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+        download();
+      }, "image/png");
     };
+    img.onerror = () => alert("Không thể tạo ảnh thiệp lúc này, bạn thử lại sau nhé!");
     img.src = "assets/portrait.jpg";
   });
 

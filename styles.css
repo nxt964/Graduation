@@ -7,6 +7,7 @@
   --navy-dark: #122643;
   --navy-soft: rgba(27, 54, 93, 0.08);
   --gold: #C89B3C;
+  --gold-dark: #8A6414;
   --gold-soft: rgba(200, 155, 60, 0.16);
   --crimson: #B83B35;
   --ink: #1F2937;
@@ -162,7 +163,7 @@ body {
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--gold-dark);
   margin: 0 0 8px;
 }
 
@@ -242,7 +243,7 @@ body {
 
 /* ───────── Trang chính ───────── */
 .page {
-  padding: 28px 16px 48px;
+  padding: 28px 16px 96px;
   animation: pageIn 0.55s ease both;
 }
 
@@ -781,11 +782,6 @@ body {
   gap: 0 12px;
   align-items: flex-start;
   position: relative;
-  padding-bottom: 24px;
-}
-
-.tl-item:last-child {
-  padding-bottom: 0;
 }
 
 .tl-time {
@@ -798,6 +794,7 @@ body {
 }
 
 .tl-dot {
+  align-self: stretch;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -821,9 +818,9 @@ body {
   display: block;
   width: 2px;
   flex: 1;
-  margin-top: 6px;
+  margin: 6px 0 -3px;
   background: linear-gradient(to bottom, var(--navy), rgba(27, 54, 93, 0.15));
-  min-height: 32px;
+  min-height: 24px;
 }
 
 .tl-highlight .tl-dot span {
@@ -841,7 +838,11 @@ body {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  padding-top: 0;
+  padding-bottom: 24px;
+}
+
+.tl-item:last-child .tl-body {
+  padding-bottom: 0;
 }
 
 .tl-body strong {
@@ -878,12 +879,6 @@ body {
   opacity: 1;
   transform: translateY(0);
 }
-
-/* Stagger delay cho các reveal liên tiếp */
-.reveal:nth-of-type(2) { transition-delay: 0.08s; }
-.reveal:nth-of-type(3) { transition-delay: 0.14s; }
-.reveal:nth-of-type(4) { transition-delay: 0.20s; }
-.reveal:nth-of-type(5) { transition-delay: 0.26s; }
 
 /* Quote Card */
 .quote-card {
@@ -931,16 +926,6 @@ body {
   font-size: 14.5px;
   line-height: 1.75;
   color: rgba(255, 255, 255, 0.78);
-}
-
-.quote-source {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold);
-  opacity: 0.85;
 }
 
 /* Music Floating Button */
@@ -1165,6 +1150,29 @@ body {
 
   .cd-item {
     min-width: 58px;
+  }
+}
+
+@media (max-width: 400px) {
+  .countdown {
+    gap: 4px;
+  }
+
+  .cd-item {
+    min-width: 48px;
+    padding: 8px 4px;
+  }
+
+  .cd-item b {
+    font-size: 22px;
+  }
+
+  .cd-sep {
+    font-size: 16px;
+  }
+
+  .music-label {
+    display: none;
   }
 }
 
