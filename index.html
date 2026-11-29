@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Thiệp mời lễ tốt nghiệp · Nguyễn Xuân Thành</title>
+  <meta name="description" content="Trân trọng kính mời bạn đến dự lễ tốt nghiệp của Nguyễn Xuân Thành — Cử nhân Kỹ thuật phần mềm · 10:30 - 12:00, Chủ Nhật 06/12/2026 tại Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM." />
+  <meta name="theme-color" content="#FAF7F2" />
+
+  <!-- Open Graph (Zalo, Messenger, Facebook) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="Thiệp mời lễ tốt nghiệp · Nguyễn Xuân Thành" />
+  <meta property="og:description" content="Chủ Nhật, 06/12/2026 · 10:30 – 12:00 · Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM. Chạm để mở thiệp." />
+  <meta property="og:image" content="https://nxt964.github.io/Graduation/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%231B365D'/><text x='16' y='21.5' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='17' fill='%23FAF7F2'>T</text></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Dancing+Script:wght@600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- SVG Icons -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-nav" viewBox="0 0 24 24"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></symbol>
+    <symbol id="i-park" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  </svg>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <!-- Màn hình mở đầu: Phong bì thiệp mời -->
+  <section class="intro" id="intro" aria-label="Mở thiệp mời">
+    <div class="envelope-wrap" id="envelopeBtn" role="button" tabindex="0" aria-label="Chạm để mở thiệp mời">
+      <div class="envelope-card">
+        <div class="env-border">
+          <span class="env-eyebrow">Thiệp mời tốt nghiệp</span>
+          <h2 class="env-title">Lễ Tốt Nghiệp</h2>
+          <p class="env-host">Nguyễn Xuân Thành</p>
+          <p class="env-class">Khóa 2022 – 2026</p>
+
+          <div class="wax-seal" aria-hidden="true">
+            <span>T</span>
+          </div>
+
+          <p class="env-to-label">Trân trọng kính mời</p>
+          <p class="env-to-name" id="introGuest">Bạn thân mến</p>
+        </div>
+      </div>
+      <p class="intro-hint">Chạm vào dấu sáp để mở thiệp ✦</p>
+    </div>
+  </section>
+
+  <!-- Nội dung chính của thiệp -->
+  <main class="page" id="page" hidden>
+    <div class="container">
+      <!-- Phần 1: Thiệp chính -->
+      <article class="card invite-card">
+        <div class="card-deco-top" aria-hidden="true"></div>
+
+        <header class="school-bar">
+          <div class="crest" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="36" height="36">
+              <circle cx="24" cy="24" r="22" fill="none" stroke="#1B365D" stroke-width="1.5"/>
+              <circle cx="24" cy="24" r="18" fill="none" stroke="#C89B3C" stroke-width="1"/>
+              <path d="M24 15l10 4.5-10 4.5-10-4.5L24 15z" fill="#1B365D"/>
+              <path d="M30 22v5c0 2.2-2.7 3.8-6 3.8s-6-1.6-6-3.8v-5" fill="none" stroke="#1B365D" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M34 19.5v6.5" fill="none" stroke="#B83B35" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="school-info">
+            <span class="school-name">Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM</span>
+            <span class="school-years">Niên khóa 2022 – 2026</span>
+          </div>
+        </header>
+
+        <div class="hero-grid">
+          <div class="hero-text">
+            <p class="kicker">Thân mời</p>
+            <p class="guest-name" id="guestName">Bạn thân mến</p>
+            <p class="invite-lead">đến chung vui trong lễ tốt nghiệp của</p>
+
+            <h1 class="graduate-name">Nguyễn Xuân Thành</h1>
+            <p class="degree-badge">
+              <svg class="ico"><use href="#i-cap"/></svg>
+              <span>Cử nhân Kỹ thuật phần mềm</span>
+            </p>
+
+            <blockquote class="personal-note">
+              “Sự hiện diện của bạn sẽ làm ngày vui tốt nghiệp của Thành trở nên trọn vẹn và ý nghĩa hơn bao giờ hết.”
+            </blockquote>
+          </div>
+
+          <div class="hero-photo">
+            <div class="portrait-frame">
+              <img src="assets/portrait.jpg" alt="Nguyễn Xuân Thành" />
+              <span class="portrait-badge" aria-hidden="true">
+                <svg class="ico"><use href="#i-cap"/></svg>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Đếm ngược -->
+        <section class="countdown-box" aria-label="Đếm ngược đến buổi lễ">
+          <p class="section-eyebrow">Đếm ngược đến khoảnh khắc tốt nghiệp</p>
+          <div class="countdown" id="countdown">
+            <div class="cd-item"><b id="cdDays">00</b><span>Ngày</span></div>
+            <span class="cd-sep" aria-hidden="true">:</span>
+            <div class="cd-item"><b id="cdHours">00</b><span>Giờ</span></div>
+            <span class="cd-sep" aria-hidden="true">:</span>
+            <div class="cd-item"><b id="cdMins">00</b><span>Phút</span></div>
+            <span class="cd-sep" aria-hidden="true">:</span>
+            <div class="cd-item"><b id="cdSecs">00</b><span>Giây</span></div>
+          </div>
+          <p class="cd-status" id="cdStatus" hidden></p>
+        </section>
+      </article>
+
+      <!-- Phần 2: Thời gian & Địa điểm -->
+      <div class="info-grid">
+        <!-- Thời gian -->
+        <section class="card info-card">
+          <div class="card-head">
+            <span class="pill-icon"><svg class="ico"><use href="#i-cal"/></svg></span>
+            <div>
+              <p class="section-eyebrow">Thời gian</p>
+              <h2 class="card-title">Hãy giữ lại ngày này</h2>
+            </div>
+          </div>
+
+          <div class="date-showcase">
+            <div class="date-big">
+              <span class="date-day">06</span>
+              <div class="date-meta">
+                <strong>Chủ Nhật</strong>
+                <span>Tháng 12 · 2026</span>
+              </div>
+            </div>
+            <div class="time-pill">
+              <svg class="ico"><use href="#i-clock"/></svg>
+              <span>10:30 – 12:00</span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" id="gcalBtn" target="_blank" rel="noopener">
+              <svg class="ico"><use href="#i-plus"/></svg>
+              <span>Google Calendar</span>
+            </a>
+            <button class="btn btn-outline" id="icsBtn" type="button">
+              <svg class="ico"><use href="#i-cal"/></svg>
+              <span>Apple / Outlook</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Địa điểm & Gửi xe -->
+        <section class="card info-card">
+          <div class="card-head">
+            <span class="pill-icon"><svg class="ico"><use href="#i-pin"/></svg></span>
+            <div>
+              <p class="section-eyebrow">Địa điểm tổ chức</p>
+              <h2 class="card-title">Trường ĐH Khoa học Tự nhiên</h2>
+            </div>
+          </div>
+
+          <p class="venue-sub">ĐHQG-HCM · Cơ sở 1 (Nguyễn Văn Cừ)</p>
+          <p class="venue-addr">227 Nguyễn Văn Cừ, Phường 4, Quận 5, TP. Hồ Chí Minh</p>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" id="openMapBtn" type="button">
+              <svg class="ico"><use href="#i-nav"/></svg>
+              <span>Xem bản đồ</span>
+            </button>
+            <button class="btn btn-outline" id="openParkingBtn" type="button">
+              <svg class="ico"><use href="#i-park"/></svg>
+              <span>Gửi xe ở đâu?</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Phần 3: Liên hệ & Tiện ích -->
+      <section class="card contact-card">
+        <div class="contact-main">
+          <div>
+            <p class="section-eyebrow">Liên hệ khi đến nơi</p>
+            <h2 class="card-title">Đến nơi thì gọi Thành nhé!</h2>
+            <p class="contact-sub">Mình sẽ ra đón bạn và chụp thật nhiều ảnh kỷ niệm cùng nhau.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="phone-chip" href="tel:0372583282">
+              <svg class="ico"><use href="#i-phone"/></svg>
+              <span>0372 583 282</span>
+            </a>
+            <button class="btn btn-ghost-sm" id="copyPhoneBtn" type="button" title="Sao chép số điện thoại">
+              <svg class="ico"><use href="#i-copy"/></svg>
+              <span id="copyPhoneText">Sao chép SĐT</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Thanh hành động cuối trang -->
+      <footer class="footer-actions">
+        <button class="action-link" id="saveCardBtn" type="button">
+          <svg class="ico"><use href="#i-download"/></svg>
+          <span>Lưu thiệp thành ảnh</span>
+        </button>
+        <button class="action-link" id="shareBtn" type="button">
+          <svg class="ico"><use href="#i-share"/></svg>
+          <span id="shareText">Chia sẻ thiệp</span>
+        </button>
+        <button class="action-link" id="replayBtn" type="button">
+          <svg class="ico"><use href="#i-replay"/></svg>
+          <span>Xem lại mở thiệp</span>
+        </button>
+      </footer>
+
+      <p class="signoff">— Hẹn gặp bạn tại buổi lễ · Nguyễn Xuân Thành —</p>
+    </div>
+  </main>
+
+  <!-- Modal Bản đồ -->
+  <dialog class="modal" id="mapModal" aria-labelledby="mapModalTitle">
+    <div class="modal-head">
+      <div>
+        <p class="section-eyebrow">Chỉ đường</p>
+        <h3 id="mapModalTitle">Bản đồ đến trường</h3>
+      </div>
+      <button class="modal-close" data-close-modal aria-label="Đóng">
+        <svg class="ico"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <p class="modal-desc">
+      <strong>Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM (Cơ sở 1)</strong><br />
+      227 Nguyễn Văn Cừ, Phường 4, Quận 5, TP. Hồ Chí Minh
+    </p>
+    <div class="map-frame-wrap">
+      <iframe
+        id="mapFrame"
+        title="Bản đồ Trường ĐH Khoa học Tự nhiên, 227 Nguyễn Văn Cừ"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <div class="modal-foot">
+      <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Tr%C6%B0%E1%BB%9Dng+%C4%90%E1%BA%A1i+h%E1%BB%8Dc+Khoa+h%E1%BB%8Dc+T%E1%BB%B1+nhi%C3%AAn+227+Nguy%E1%BB%85n+V%C4%83n+C%E1%BB%AB+Qu%E1%BA%ADn+5" target="_blank" rel="noopener">
+        <svg class="ico"><use href="#i-nav"/></svg>
+        <span>Mở chỉ đường Google Maps</span>
+      </a>
+    </div>
+  </dialog>
+
+  <!-- Modal Gửi xe -->
+  <dialog class="modal" id="parkingModal" aria-labelledby="parkingModalTitle">
+    <div class="modal-head">
+      <div>
+        <p class="section-eyebrow">Gợi ý điểm đỗ xe</p>
+        <h3 id="parkingModalTitle">Gửi xe ở đâu?</h3>
+      </div>
+      <button class="modal-close" data-close-modal aria-label="Đóng">
+        <svg class="ico"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <p class="modal-desc">Ngày lễ bãi xe trong trường thường nhanh đầy, bạn có thể gửi tại một trong các điểm lân cận sau:</p>
+    <ul class="parking-list">
+      <li>
+        <div class="pk-num">1</div>
+        <div class="pk-info">
+          <strong>Trong khuôn viên ĐH Khoa học Tự nhiên</strong>
+          <span>227 Nguyễn Văn Cừ · Ngay trong trường (nên đi sớm)</span>
+        </div>
+        <a class="pk-map" href="https://www.google.com/maps/search/?api=1&query=Tr%C6%B0%E1%BB%9Dng+%C4%90%E1%BA%A1i+h%E1%BB%8Dc+Khoa+h%E1%BB%8Dc+T%E1%BB%B1+nhi%C3%AAn+227+Nguy%E1%BB%85n+V%C4%83n+C%E1%BB%AB" target="_blank" rel="noopener">Bản đồ ›</a>
+      </li>
+      <li>
+        <div class="pk-num">2</div>
+        <div class="pk-info">
+          <strong>Trường ĐH Sư phạm TP.HCM</strong>
+          <span>280 An Dương Vương · Ngay kế bên, đi bộ qua cổng nối hai trường</span>
+        </div>
+        <a class="pk-map" href="https://www.google.com/maps/search/?api=1&query=Tr%C6%B0%E1%BB%9Dng+%C4%90%E1%BA%A1i+h%E1%BB%8Dc+S%C6%B0+ph%E1%BA%A1m+TP.HCM+280+An+D%C6%B0%C6%A1ng+V%C6%B0%C6%A1ng" target="_blank" rel="noopener">Bản đồ ›</a>
+      </li>
+      <li>
+        <div class="pk-num">3</div>
+        <div class="pk-info">
+          <strong>TTTM Nowzone Fashion Mall</strong>
+          <span>235 Nguyễn Văn Cừ · Đối diện trường, hầm giữ xe máy & ô tô rộng rãi</span>
+        </div>
+        <a class="pk-map" href="https://www.google.com/maps/search/?api=1&query=Nowzone+Fashion+Mall+235+Nguy%E1%BB%85n+V%C4%83n+C%E1%BB%AB" target="_blank" rel="noopener">Bản đồ ›</a>
+      </li>
+      <li>
+        <div class="pk-num">4</div>
+        <div class="pk-info">
+          <strong>Trường THPT Chuyên Lê Hồng Phong</strong>
+          <span>235 Nguyễn Văn Cừ · Kế bên trường, thuận tiện đi bộ sang</span>
+        </div>
+        <a class="pk-map" href="https://www.google.com/maps/search/?api=1&query=Tr%C6%B0%E1%BB%9Dng+THPT+chuy%C3%AAn+L%C3%AA+H%E1%BB%93ng+Phong+Nguy%E1%BB%85n+V%C4%83n+C%E1%BB%AB" target="_blank" rel="noopener">Bản đồ ›</a>
+      </li>
+    </ul>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
