@@ -792,6 +792,147 @@ body {
   background: var(--navy-dark);
 }
 
+/* RSVP & Lời chúc */
+.rsvp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.rsvp-head {
+  text-align: center;
+}
+
+.rsvp-sub {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.rsvp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.5;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--navy);
+  background: var(--surface);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 88px;
+}
+
+.rsvp-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.rsvp-no-btn {
+  border-color: var(--crimson);
+  color: var(--crimson);
+}
+
+.rsvp-no-btn:hover {
+  background: rgba(184, 59, 53, 0.08);
+}
+
+.rsvp-error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--crimson);
+  text-align: center;
+}
+
+.rsvp-done {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0 4px;
+}
+
+.rsvp-done-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rsvp-done-title {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--navy);
+}
+
+.rsvp-done-desc {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.rsvp-saved-wish {
+  margin: 6px 0;
+  padding: 12px 18px;
+  max-width: 520px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border-left: 3px solid var(--gold);
+  font-size: 14.5px;
+  color: var(--ink);
+  text-align: left;
+}
+
+.rsvp-done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
 /* Footer Actions */
 .footer-actions {
   display: flex;

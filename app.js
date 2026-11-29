@@ -413,4 +413,125 @@
     };
     img.src = "assets/portrait.jpg";
   });
+
+  // 10. Xác nhận tham dự & Lời chúc
+  const RSVP_STORAGE_KEY = "thanh_grad_rsvp_v1";
+  // Nếu muốn lưu tự động vào Google Sheet, dán URL Google Apps Script Web App vào đây:
+  const RSVP_WEBHOOK_URL = "";
+
+  const rsvpForm = document.getElementById("rsvpForm");
+  const rsvpName = document.getElementById("rsvpName");
+  const rsvpWish = document.getElementById("rsvpWish");
+  const rsvpYesBtn = document.getElementById("rsvpYesBtn");
+  const rsvpNoBtn = document.getElementById("rsvpNoBtn");
+  const rsvpError = document.getElementById("rsvpError");
+  const rsvpDone = document.getElementById("rsvpDone");
+  const rsvpDoneBadge = document.getElementById("rsvpDoneBadge");
+  const rsvpDoneTitle = document.getElementById("rsvpDoneTitle");
+  const rsvpDoneDesc = document.getElementById("rsvpDoneDesc");
+  const rsvpSavedWish = document.getElementById("rsvpSavedWish");
+  const rsvpSmsBtn = document.getElementById("rsvpSmsBtn");
+  const rsvpCopyBtn = document.getElementById("rsvpCopyBtn");
+  const rsvpEditBtn = document.getElementById("rsvpEditBtn");
+
+  if (rawGuest && rawGuest.trim()) {
+    rsvpName.value = guestName;
+  }
+
+  function renderRsvpDone(data) {
+    rsvpForm.hidden = true;
+    rsvpDone.hidden = false;
+
+    const attending = data.status === "yes";
+    rsvpDoneBadge.textContent = attending ? "Sẽ tham dự" : "Đã gửi lời chúc";
+    rsvpDoneTitle.textContent = attending
+      ? `Hẹn gặp ${data.name} tại buổi lễ!`
+      : `Cảm ơn ${data.name} thật nhiều!`;
+    rsvpDoneDesc.textContent = attending
+      ? "Thành rất mong được đón bạn vào lúc 10:30 – 12:00 ngày 06/12/2026 tại ĐH KHTN."
+      : "Dù không đến được nhưng lời chúc của bạn vẫn là món quà rất ý nghĩa với Thành.";
+
+    if (data.wish) {
+      rsvpSavedWish.hidden = false;
+      rsvpSavedWish.textContent = `“${data.wish}”`;
+    } else {
+      rsvpSavedWish.hidden = true;
+    }
+
+    const smsBody = attending
+      ? `Chào Thành, mình là ${data.name}. Mình xác nhận sẽ đến dự lễ tốt nghiệp ngày 06/12/2026!${data.wish ? " Lời chúc: " + data.wish : ""}`
+      : `Chào Thành, mình là ${data.name}. Tiếc quá hôm 06/12 mình bận mất rồi.${data.wish ? " Chúc mừng Thành: " + data.wish : ""}`;
+
+    rsvpSmsBtn.href = `sms:${EVENT.phoneRaw}?body=${encodeURIComponent(smsBody)}`;
+    rsvpCopyBtn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(smsBody);
+        rsvpCopyBtn.textContent = "Đã sao chép!";
+        setTimeout(() => {
+          rsvpCopyBtn.textContent = "Sao chép lời chúc";
+        }, 2000);
+      } catch {
+        // ignore
+      }
+    };
+  }
+
+  function submitRsvp(status) {
+    const nameVal = rsvpName.value.trim();
+    const wishVal = rsvpWish.value.trim();
+    if (!nameVal) {
+      rsvpError.hidden = false;
+      rsvpError.textContent = "Bạn vui lòng nhập tên của mình trước khi gửi nhé!";
+      rsvpName.focus();
+      return;
+    }
+    rsvpError.hidden = true;
+
+    const payload = {
+      name: nameVal,
+      wish: wishVal,
+      status,
+      time: new Date().toISOString(),
+    };
+
+    try {
+      localStorage.setItem(RSVP_STORAGE_KEY, JSON.stringify(payload));
+    } catch {
+      // ignore
+    }
+
+    if (RSVP_WEBHOOK_URL) {
+      fetch(RSVP_WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      }).catch(() => {});
+    }
+
+    renderRsvpDone(payload);
+    if (status === "yes") launchConfetti();
+  }
+
+  rsvpYesBtn.addEventListener("click", () => submitRsvp("yes"));
+  rsvpNoBtn.addEventListener("click", () => submitRsvp("no"));
+
+  rsvpEditBtn.addEventListener("click", () => {
+    rsvpDone.hidden = true;
+    rsvpForm.hidden = false;
+  });
+
+  try {
+    const saved = localStorage.getItem(RSVP_STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed && parsed.name) {
+        rsvpName.value = parsed.name;
+        rsvpWish.value = parsed.wish || "";
+        renderRsvpDone(parsed);
+      }
+    }
+  } catch {
+    // ignore
+  }
 })();
